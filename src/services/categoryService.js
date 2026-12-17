@@ -1,2 +1,3 @@
-import {initialCategories} from '../data/categories';import {read,write,upsert,remove} from './storage';const all=()=>read('categories',initialCategories);
-export const categoryService={async getAllCategories(){return all()},async createCategory(x){const v={...x,id:x.id||`c${Date.now()}`};upsert('categories',v);return v},async updateCategory(id,x){const v={...x,id};upsert('categories',v);return v},async deleteCategory(id){remove('categories',id)}};
+import {api} from './storage';
+const norm=x=>({...x,id:String(x.id||x._id)});
+export const categoryService={async getAllCategories(){return (await api.get('/categories')).data.data.map(norm)},async createCategory(x){return norm((await api.post('/admin/categories',x)).data.data)},async updateCategory(id,x){return norm((await api.patch(`/admin/categories/${id}`,x)).data.data)},async deleteCategory(id){await api.delete(`/admin/categories/${id}`)}};
