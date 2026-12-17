@@ -1,0 +1,2 @@
+import {initialCategories} from '../data/categories';import {read,write,upsert,remove} from './storage';const all=()=>read('categories',initialCategories);
+export const categoryService={async getAllCategories(){return all()},async createCategory(x){const v={...x,id:x.id||`c${Date.now()}`};upsert('categories',v);return v},async updateCategory(id,x){const v={...x,id};upsert('categories',v);return v},async deleteCategory(id){remove('categories',id)}};

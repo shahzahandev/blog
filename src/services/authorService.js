@@ -1,0 +1,2 @@
+import {initialAuthors} from '../data/authors';import {read,upsert,remove} from './storage';const all=()=>read('authors',initialAuthors);
+export const authorService={async getAllAuthors(){return all()},async createAuthor(x){const v={...x,id:x.id||`a${Date.now()}`};upsert('authors',v);return v},async updateAuthor(id,x){const v={...x,id};upsert('authors',v);return v},async deleteAuthor(id){remove('authors',id)}};

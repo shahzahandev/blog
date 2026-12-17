@@ -1,0 +1,2 @@
+import {read,write,remove} from './storage';
+export const mediaService={async getAllMedia(){return read('media',[])},async uploadMedia(file){const item={id:`m${Date.now()}`,name:file.name,size:`${(file.size/1024).toFixed(0)} KB`,url:URL.createObjectURL(file),type:file.type};const list=read('media',[]);list.unshift(item);write('media',list);return item},async deleteMedia(id){const item=read('media',[]).find(x=>x.id===id);if(item?.url?.startsWith('blob:'))URL.revokeObjectURL(item.url);remove('media',id)}};

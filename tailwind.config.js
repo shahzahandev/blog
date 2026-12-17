@@ -1,0 +1,1 @@
+export default { content: ['./index.html','./src/**/*.{js,jsx}'], theme: { extend: { colors: { ink: '#222923', moss: '#416a53', paper: '#f8f7f3' }, fontFamily: { sans: ['DM Sans','sans-serif'], serif: ['Playfair Display','serif'] } } }, plugins: [] };

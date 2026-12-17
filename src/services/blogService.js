@@ -1,0 +1,3 @@
+import {initialBlogs} from '../data/blogs';import {read,write,upsert,remove} from './storage';
+const all=()=>read('blogs',initialBlogs);
+export const blogService={async getAllBlogs(){return all()},async getBlogBySlug(slug){return all().find(x=>x.slug===slug)},async getFeaturedBlogs(){return all().filter(x=>x.featured&&x.status==='published')},async getBlogsByCategory(id){return all().filter(x=>x.categoryId===id&&x.status==='published')},async createBlog(data){const x={...data,id:data.id||`b${Date.now()}`};upsert('blogs',x);return x},async updateBlog(id,data){const x={...data,id};upsert('blogs',x);return x},async deleteBlog(id){remove('blogs',id)}};
